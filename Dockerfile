@@ -1,4 +1,4 @@
-FROM node:24.21.0-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS dependencies
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS dependencies
 WORKDIR /app
 RUN npm install --global pnpm@10.33.0
 COPY package.json pnpm-lock.yaml .npmrc ./
@@ -12,7 +12,7 @@ RUN pnpm build
 FROM dependencies AS production-dependencies
 RUN pnpm prune --prod --ignore-scripts
 
-FROM node:24.21.0-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS runtime
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS runtime
 ARG REVISION=unknown
 LABEL org.opencontainers.image.source="https://github.com/ValkyriaWDG/bot" \
       org.opencontainers.image.revision="${REVISION}" \
